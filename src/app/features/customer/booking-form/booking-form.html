@@ -1,0 +1,92 @@
+<div class="p-8 max-w-4xl mx-auto" data-aos="fade-in">
+  <div class="flex justify-between items-center mb-8">
+    <h2 class="text-3xl font-black text-slate-900 dark:text-white">Book a Ride</h2>
+    <a routerLink="/customer/fleet" class="px-4 py-2 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 rounded-xl font-bold hover:bg-slate-200 dark:hover:bg-slate-700 transition">Back to Fleet</a>
+  </div>
+
+  <div class="bg-white dark:bg-slate-800 rounded-[3rem] p-10 shadow-lg border border-slate-100 dark:border-slate-700">
+    
+    <div *ngIf="!selectedCarId" class="text-center py-10">
+      <div class="text-6xl mb-6">🚗</div>
+      <h3 class="text-2xl font-black mb-4 dark:text-white">No Vehicle Selected</h3>
+      <p class="text-slate-500 mb-8 max-w-sm mx-auto">Please browse our fleet catalog and select a vehicle before proceeding with your booking.</p>
+      <a routerLink="/customer/fleet" class="px-8 py-4 bg-blue-600 text-white rounded-xl font-bold hover:bg-blue-700 shadow-lg shadow-blue-600/30 transition">Go to Fleet Catalog</a>
+    </div>
+
+    <form *ngIf="selectedCarId" (submit)="createBooking($event)">
+      <div class="bg-slate-50 dark:bg-slate-900/50 border border-slate-100 dark:border-slate-700 p-6 rounded-3xl mb-8 flex items-center justify-between">
+        <div>
+          <p class="text-xs text-blue-600 dark:text-blue-400 font-bold uppercase tracking-widest mb-1">Selected Vehicle</p>
+          <h4 class="text-2xl font-black text-slate-900 dark:text-white">{{ selectedCarName || 'Vehicle ID: ' + selectedCarId }}</h4>
+        </div>
+        <a routerLink="/customer/fleet" class="text-sm font-bold text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300 bg-blue-50 dark:bg-blue-900/30 px-4 py-2 rounded-xl">Change</a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+        <div class="md:col-span-2">
+          <label class="block text-sm font-bold mb-2 text-slate-700 dark:text-slate-300">Driver Option</label>
+          <div class="relative">
+            <select id="bookWithDriver" (change)="togglePremium()" class="w-full p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 dark:text-white appearance-none focus:ring-2 focus:ring-blue-500 outline-none transition font-medium">
+              <option value="false">Self-Drive (Valid License Required)</option>
+              <option value="true">Hire a Driver</option>
+            </select>
+            <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-5 text-slate-500">
+              <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+            </div>
+          </div>
+          <div *ngIf="showPremium" class="mt-4 p-5 bg-yellow-50 dark:bg-yellow-900/10 border border-yellow-200 dark:border-yellow-700/50 rounded-2xl flex items-center gap-4 animate-fade-in">
+            <input type="checkbox" id="bookPremiumDriver" class="w-5 h-5 rounded border-yellow-300 text-yellow-600 focus:ring-yellow-500 cursor-pointer">
+            <label for="bookPremiumDriver" class="text-sm font-bold text-yellow-800 dark:text-yellow-500 cursor-pointer">Request Premium Driver (+Rs. 2000/day)<br><span class="text-xs font-normal opacity-80">Top-tier drivers with a 4.5+ star rating.</span></label>
+          </div>
+        </div>
+        
+        <div>
+          <label class="block text-sm font-bold mb-2 text-slate-700 dark:text-slate-300">Pick-up Date</label>
+          <input type="date" id="bookStartDate" required class="w-full p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 dark:text-white focus:ring-2 focus:ring-blue-500 outline-none transition font-medium">
+        </div>
+        <div>
+          <label class="block text-sm font-bold mb-2 text-slate-700 dark:text-slate-300">Return Date</label>
+          <input type="date" id="bookEndDate" required class="w-full p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 dark:text-white focus:ring-2 focus:ring-blue-500 outline-none transition font-medium">
+        </div>
+      </div>
+      <button type="submit" class="w-full py-4 bg-blue-600 hover:bg-blue-700 text-white rounded-2xl font-black text-lg shadow-xl shadow-blue-600/30 hover:-translate-y-1 transition-all duration-300">Confirm & Calculate Price</button>
+    </form>
+  </div>
+
+  <!-- VERIFICATION MODAL -->
+  <div *ngIf="showVerification" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/80 backdrop-blur-sm px-4 animate-fade-in">
+    <div class="w-full max-w-md bg-white dark:bg-slate-800 rounded-[3rem] shadow-2xl p-10 relative">
+      <h3 class="text-3xl font-black mb-2 dark:text-white">Verify Profile</h3>
+      <p class="text-slate-500 mb-8 text-sm">We need a few more details before you can finalize bookings.</p>
+      
+      <form (submit)="verifyProfile($event)" class="space-y-4">
+        <input id="verifyNic" placeholder="NIC Number" required class="w-full p-4 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-700 dark:text-white focus:ring-2 focus:ring-blue-500 outline-none font-medium">
+        <input id="verifyAddress" placeholder="Home Address" required class="w-full p-4 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-700 dark:text-white focus:ring-2 focus:ring-blue-500 outline-none font-medium">
+        <input id="verifyContact" placeholder="Contact Number" required class="w-full p-4 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-700 dark:text-white focus:ring-2 focus:ring-blue-500 outline-none font-medium">
+        <input id="verifyLicense" placeholder="Driving License (Required for Self-Drive)" class="w-full p-4 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-700 dark:text-white focus:ring-2 focus:ring-blue-500 outline-none font-medium">
+        
+        <div class="flex gap-4 mt-8">
+          <button type="button" (click)="showVerification = false" class="flex-1 py-4 bg-slate-100 dark:bg-slate-700 rounded-2xl font-bold dark:text-white hover:bg-slate-200 dark:hover:bg-slate-600 transition">Cancel</button>
+          <button type="submit" class="flex-1 py-4 bg-blue-600 text-white rounded-2xl font-bold hover:bg-blue-700 transition shadow-lg shadow-blue-600/30">Submit</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- LICENSE ONLY MODAL -->
+  <div *ngIf="showLicenseUpdate" class="fixed inset-0 z-[60] flex items-center justify-center bg-slate-900/80 backdrop-blur-sm px-4 animate-fade-in">
+    <div class="w-full max-w-md bg-white dark:bg-slate-800 rounded-[3rem] shadow-2xl p-10 relative">
+      <h3 class="text-3xl font-black mb-2 dark:text-white">License Required</h3>
+      <p class="text-slate-500 mb-8 text-sm">You have chosen Self-Drive. Please provide your driving license number to continue.</p>
+      
+      <form (submit)="submitLicense($event)" class="space-y-4">
+        <input id="onlyLicenseInput" placeholder="Driving License Number" required class="w-full p-4 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-700 dark:text-white focus:ring-2 focus:ring-blue-500 outline-none font-medium">
+        
+        <div class="flex gap-4 mt-8">
+          <button type="button" (click)="showLicenseUpdate = false" class="flex-1 py-4 bg-slate-100 dark:bg-slate-700 rounded-2xl font-bold dark:text-white hover:bg-slate-200 dark:hover:bg-slate-600 transition">Cancel</button>
+          <button type="submit" class="flex-1 py-4 bg-blue-600 text-white rounded-2xl font-bold hover:bg-blue-700 transition shadow-lg shadow-blue-600/30">Update</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

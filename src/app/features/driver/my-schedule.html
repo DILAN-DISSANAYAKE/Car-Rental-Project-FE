@@ -1,0 +1,36 @@
+<div class="p-8 max-w-5xl mx-auto min-h-[80vh]">
+  <h2 class="text-3xl font-black mb-8 text-slate-900 dark:text-white">My Schedule</h2>
+  
+  <div class="bg-white dark:bg-slate-800 rounded-3xl p-8 shadow-sm border border-slate-100 dark:border-slate-700">
+    <div *ngIf="bookings.length === 0" class="text-center py-10 text-slate-500">
+      No upcoming trips assigned. Enjoy your day!
+    </div>
+
+    <div class="grid grid-cols-1 gap-6">
+      <div *ngFor="let b of bookings" class="p-6 border dark:border-slate-700 rounded-2xl hover:bg-slate-50 dark:hover:bg-slate-800/50 transition flex flex-col md:flex-row gap-6">
+        
+        <div class="w-20 h-20 bg-blue-100 text-blue-600 rounded-2xl flex items-center justify-center text-3xl shrink-0">
+          🗓️
+        </div>
+
+        <div class="flex-1">
+          <h3 class="text-xl font-bold dark:text-white mb-1">{{b.startDate}} <span class="text-slate-400 font-normal mx-2">to</span> {{b.endDate}}</h3>
+          <div class="flex items-center gap-4 mb-4">
+            <span class="px-2 py-1 bg-slate-100 dark:bg-slate-700 rounded text-xs font-bold text-slate-600 dark:text-slate-300">{{b.carBrand}} {{b.carModel}}</span>
+            <span class="px-2 py-1 bg-green-100 text-green-700 rounded text-xs font-bold">{{b.bookingStatus}}</span>
+          </div>
+          
+          <div class="bg-slate-50 dark:bg-slate-900 p-4 rounded-xl border border-slate-100 dark:border-slate-700 flex justify-between items-center">
+            <div>
+              <div class="text-xs text-slate-500 uppercase tracking-wider font-bold mb-1">Customer Details</div>
+              <div class="font-bold dark:text-white">{{b.customerName}}</div>
+              <div class="text-sm text-slate-500">{{b.customerContact || 'No contact provided'}}</div>
+            </div>
+            <button class="p-3 bg-blue-100 text-blue-600 rounded-full hover:bg-blue-200 transition">📞</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>

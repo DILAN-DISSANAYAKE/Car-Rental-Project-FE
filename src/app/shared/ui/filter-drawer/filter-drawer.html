@@ -1,0 +1,74 @@
+<div *ngIf="visible()" class="fixed inset-0 z-[100] flex justify-start">
+  <div class="absolute inset-0 bg-slate-900/40 backdrop-blur-sm" (click)="close()"></div>
+  <div
+    class="relative w-full max-w-sm bg-white dark:bg-slate-900 h-full shadow-2xl p-8 animate-slide-in-left overflow-y-auto border-r border-slate-200 dark:border-slate-800">
+    <div class="flex justify-between items-center mb-8">
+      <h3 class="text-2xl font-black dark:text-white">Fleet Filters</h3>
+      <button (click)="close()"
+        class="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full transition text-slate-500">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"
+          stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="space-y-8">
+      <div>
+        <label class="block text-xs font-black text-slate-400 uppercase tracking-widest mb-4">Transmission</label>
+        <div class="grid grid-cols-2 gap-2">
+          <button (click)="toggle('transmission', 'Auto')" [class.bg-blue-600]="filters.transmission === 'Auto'"
+            [class.text-white]="filters.transmission === 'Auto'" [class.bg-slate-50]="filters.transmission !== 'Auto'"
+            [class.dark:bg-slate-800]="filters.transmission !== 'Auto'"
+            [class.shadow-inner]="filters.transmission === 'Auto'"
+            [class.translate-y-0.5]="filters.transmission === 'Auto'"
+            class="py-3 rounded-xl font-bold border border-slate-200 dark:border-slate-700 transition-all duration-200 dark:hover:shadow-blue-800 hover:shadow-md text-slate-700 dark:text-slate-300">
+            Auto
+          </button>
+
+          <!-- Manual Button -->
+          <button (click)="toggle('transmission', 'Manual')" [class.bg-blue-600]="filters.transmission === 'Manual'"
+            [class.text-white]="filters.transmission === 'Manual'"
+            [class.bg-slate-50]="filters.transmission !== 'Manual'"
+            [class.dark:bg-slate-800]="filters.transmission !== 'Manual'"
+            [class.shadow-inner]="filters.transmission === 'Manual'"
+            [class.translate-y-0.5]="filters.transmission === 'Manual'"
+            class="py-3 rounded-xl font-bold border border-slate-200 dark:border-slate-700 transition-all duration-200 dark:hover:shadow-blue-800 hover:shadow-md text-slate-700 dark:text-slate-300">
+            Manual
+          </button>
+        </div>
+      </div>
+      <div>
+        <label class="block text-xs font-black text-slate-400 uppercase tracking-widest mb-4">Fuel Type</label>
+        <div class="relative">
+          <select (change)="set('fuelType', $event)"
+            class="w-full p-4 rounded-xl bg-slate-50 dark:bg-slate-800 border dark:border-slate-700 dark:text-white appearance-none outline-none font-bold">
+            <option value="">All Types</option>
+            <option *ngFor="let f of fuelTypes" [value]="f" [selected]="filters.fuelType === f">{{f}}</option>
+          </select>
+          <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-slate-500"><svg
+              class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path d="M19 9l-7 7-7-7" stroke-width="2.5" />
+            </svg></div>
+        </div>
+      </div>
+      <div>
+        <div class="flex justify-between items-center mb-4">
+          <label class="text-xs font-black text-slate-400 uppercase tracking-widest">Budget</label>
+          <span class="text-blue-600 font-black">Rs. {{filters.maxPrice}}</span>
+        </div>
+        <input type="range" min="1000" max="30000" step="1000" [value]="filters.maxPrice"
+          (input)="set('maxPrice', $event)" class="w-full">
+      </div>
+      <label
+        class="flex items-center justify-between p-4 bg-slate-50 dark:bg-slate-800 rounded-2xl cursor-pointer border dark:border-slate-700 transition-all active:scale-95 hover:shadow-md">
+        <span class="font-bold text-slate-700 dark:text-slate-300">Available Only</span>
+        <input type="checkbox" [checked]="filters.inStockOnly" (change)="toggleStock()"
+          class="w-6 h-6 rounded-lg text-blue-600 transition-transform duration-200 active:scale-75 cursor-pointer">
+      </label>
+      <button (click)="reset()"
+        class="w-full py-4 text-slate-500 font-bold hover:text-blue-600 transition-all active:scale-95 underline underline-offset-8">Reset
+        Filters</button>
+    </div>
+  </div>
+</div>

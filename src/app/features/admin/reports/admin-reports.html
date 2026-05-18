@@ -1,0 +1,21 @@
+<div class="p-8 max-w-7xl mx-auto" data-aos="fade-in">
+  <h2 class="text-3xl font-black mb-8 text-slate-900 dark:text-white">System Analytics</h2>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+    <div class="bg-white dark:bg-slate-800 p-8 rounded-[2.5rem] border dark:border-slate-700 text-center shadow-sm">
+      <div class="text-4xl mb-4">💰</div>
+      <p class="text-slate-500 font-bold uppercase text-xs tracking-widest mb-2">Monthly Revenue</p>
+      <h3 class="text-3xl font-black text-slate-900 dark:text-white">Rs. {{reports?.monthlyRevenue || 0}}</h3>
+      <p class="text-[10px] text-slate-400 mt-4">* Live data from Spring Boot ReportService</p>
+    </div>
+    <div class="bg-white dark:bg-slate-800 p-8 rounded-[2.5rem] border dark:border-slate-700 text-center shadow-sm">
+      <div class="text-4xl mb-4">🚗</div>
+      <p class="text-slate-500 font-bold uppercase text-xs tracking-widest mb-2">Most Booked Vehicle</p>
+      <h3 class="text-xl font-black text-slate-900 dark:text-white">{{reports?.mostBookedCar || 'N/A'}}</h3>
+    </div>
+    <div class="bg-white dark:bg-slate-800 p-8 rounded-[2.5rem] border dark:border-slate-700 text-center shadow-sm">
+      <div class="text-4xl mb-4">⭐</div>
+      <p class="text-slate-500 font-bold uppercase text-xs tracking-widest mb-2">Top Rated Driver</p>
+      <h3 class="text-xl font-black text-slate-900 dark:text-white">{{reports?.topRatedDriver || 'N/A'}}</h3>
+    </div>
+  </div>
+</div>

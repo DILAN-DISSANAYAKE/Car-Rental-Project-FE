@@ -1,0 +1,50 @@
+<div class="bg-slate-900 text-white min-h-screen font-sans">
+  
+  <nav class="absolute top-0 w-full z-50 py-6 px-10 flex justify-between items-center">
+    <div class="text-2xl font-black">CAR<span class="text-blue-500">RENTAL</span></div>
+    <div class="flex gap-6">
+      <a routerLink="/customer/fleet" class="text-white font-bold hover:text-blue-400 transition pt-2">Our Fleet</a>
+      <a routerLink="/login" class="bg-blue-600 px-8 py-2 rounded-full font-bold hover:bg-blue-700 shadow-lg shadow-blue-600/20 transition-all">Sign In</a>
+    </div>
+  </nav>
+
+  <section class="relative h-screen flex items-center justify-center text-center overflow-hidden">
+    <div class="absolute inset-0 z-0 bg-[url('https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&q=80&w=2000')] bg-cover bg-center opacity-40"></div>
+    <div class="absolute inset-0 bg-gradient-to-b from-slate-900/50 via-slate-900/80 to-slate-900 z-0"></div>
+    
+    <div class="z-10 px-6 max-w-4xl" data-aos="fade-up">
+      <h1 class="text-5xl md:text-7xl font-black mb-6 leading-tight">Drive Your Dream<br><span class="text-blue-500">Anytime, Anywhere</span></h1>
+      <p class="text-xl text-slate-400 mb-8 max-w-2xl mx-auto">Luxury, speed, and reliability. Choose from our premium fleet today.</p>
+      <div class="flex gap-4 justify-center">
+        <a routerLink="/customer/fleet" class="bg-blue-600 px-8 py-4 rounded-full font-bold hover:bg-blue-700 transition">Book a Ride</a>
+        <button (click)="scrollToFeatures()" class="bg-white/10 px-8 py-4 rounded-full font-bold hover:bg-white/20 transition">View Features</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="features-section" class="py-24 px-10 bg-slate-900">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-20" data-aos="fade-up">
+        <h2 class="text-4xl font-black mb-4">Why Choose Us?</h2>
+        <p class="text-slate-400">The most advanced car rental platform available.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+        <div class="bg-slate-800 p-8 rounded-3xl border border-slate-700 hover:border-blue-500 transition-colors" data-aos="fade-up">
+          <div class="text-4xl mb-6">⚡</div>
+          <h3 class="text-2xl font-bold mb-4">Instant Booking</h3>
+          <p class="text-slate-400">Book a car in seconds with real-time stock tracking.</p>
+        </div>
+        <div class="bg-slate-800 p-8 rounded-3xl border border-slate-700 hover:border-blue-500 transition-colors" data-aos="fade-up" data-aos-delay="100">
+          <div class="text-4xl mb-6">👨‍✈️</div>
+          <h3 class="text-2xl font-bold mb-4">Premium Drivers</h3>
+          <p class="text-slate-400">Access top-rated verified drivers.</p>
+        </div>
+        <div class="bg-slate-800 p-8 rounded-3xl border border-slate-700 hover:border-blue-500 transition-colors" data-aos="fade-up" data-aos-delay="200">
+          <div class="text-4xl mb-6">💳</div>
+          <h3 class="text-2xl font-bold mb-4">Secure Payments</h3>
+          <p class="text-slate-400">Pay securely with our split-payment system.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
