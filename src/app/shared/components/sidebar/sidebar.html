@@ -1,0 +1,27 @@
+<!-- Backdrop -->
+<div *ngIf="layoutService.sidebarOpen()" (click)="layoutService.toggleSidebar()" class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-40 transition-opacity duration-300"></div>
+
+<aside 
+  class="fixed inset-y-0 left-0 bg-white dark:bg-slate-950 border-r border-slate-200 dark:border-slate-800 h-screen transition-all duration-300 ease-in-out z-50 flex flex-col"
+  [ngClass]="layoutService.sidebarOpen() ? 'w-64 opacity-100 visible' : 'w-0 opacity-0 invisible -translate-x-full'">
+  
+  <div class="flex-1 py-8 px-6 min-w-[250px] space-y-10 overflow-y-auto">
+    <div *ngIf="authService.hasRole('CUSTOMER')">
+      <div class="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] mb-6">Services</div>
+      <ul class="space-y-2">
+        <li><a (click)="closeWithDelay()" routerLink="/customer/fleet" routerLinkActive="bg-blue-50 text-blue-600 dark:bg-blue-500/10" class="flex items-center gap-3 px-4 py-3 rounded-2xl font-bold transition-all"><span>🚗</span> Fleet</a></li>
+        <li><a (click)="closeWithDelay()" routerLink="/customer/book" routerLinkActive="bg-blue-50 text-blue-600 dark:bg-blue-500/10" class="flex items-center gap-3 px-4 py-3 rounded-2xl font-bold transition-all"><span>📝</span> Book</a></li>
+        <li><a (click)="closeWithDelay()" routerLink="/customer/bookings" routerLinkActive="bg-blue-50 text-blue-600 dark:bg-blue-500/10" class="flex items-center gap-3 px-4 py-3 rounded-2xl font-bold transition-all"><span>📋</span> History</a></li>
+      </ul>
+    </div>
+
+    <div *ngIf="authService.hasRole('ADMIN') || authService.hasRole('SUPER_ADMIN')">
+      <div class="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] mb-6">Admin</div>
+      <ul class="space-y-2">
+        <li><a (click)="closeWithDelay()" routerLink="/admin/dashboard" routerLinkActive="bg-red-50 text-red-600 dark:bg-red-500/10" class="flex items-center gap-3 px-4 py-3 rounded-2xl font-bold"><span>⚙️</span> Dashboard</a></li>
+        <li><a (click)="closeWithDelay()" routerLink="/admin/users" routerLinkActive="bg-red-50 text-red-600 dark:bg-red-500/10" class="flex items-center gap-3 px-4 py-3 rounded-2xl font-bold"><span>👥</span> Users</a></li>
+        <li><a (click)="closeWithDelay()" routerLink="/admin/reports" routerLinkActive="bg-red-50 text-red-600 dark:bg-red-500/10" class="flex items-center gap-3 px-4 py-3 rounded-2xl font-bold"><span>📊</span> Analytics</a></li>
+      </ul>
+    </div>
+  </div>
+</aside>

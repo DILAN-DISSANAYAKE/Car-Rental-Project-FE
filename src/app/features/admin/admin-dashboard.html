@@ -1,0 +1,215 @@
+<div class="p-8 max-w-7xl mx-auto" data-aos="fade-in">
+  <h2 class="text-3xl font-black mb-8 text-slate-900 dark:text-white">Admin Dashboard</h2>
+  
+  <div class="bg-white dark:bg-slate-800 rounded-3xl shadow-sm border border-slate-100 dark:border-slate-700 overflow-hidden">
+    
+    <div class="bg-slate-50 dark:bg-slate-900/50 pt-4 px-4 border-b border-slate-100 dark:border-slate-700 overflow-x-auto flex gap-2">
+        <button class="px-6 py-3 rounded-t-2xl font-bold transition-colors" [ngClass]="activeTab === 'fleet' ? 'bg-blue-600 text-white shadow-md' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700'" (click)="activeTab = 'fleet'">Manage Fleet</button>
+        <button class="px-6 py-3 rounded-t-2xl font-bold transition-colors" [ngClass]="activeTab === 'add-vehicle' ? 'bg-blue-600 text-white shadow-md' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700'" (click)="activeTab = 'add-vehicle'">Add Vehicle</button>
+        <button class="px-6 py-3 rounded-t-2xl font-bold transition-colors" [ngClass]="activeTab === 'bookings' ? 'bg-blue-600 text-white shadow-md' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700'" (click)="activeTab = 'bookings'">Bookings</button>
+        <button class="px-6 py-3 rounded-t-2xl font-bold transition-colors" [ngClass]="activeTab === 'users' ? 'bg-blue-600 text-white shadow-md' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700'" (click)="activeTab = 'users'">Users</button>
+        <button class="px-6 py-3 rounded-t-2xl font-bold transition-colors" [ngClass]="activeTab === 'reports' ? 'bg-blue-600 text-white shadow-md' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700'" (click)="activeTab = 'reports'; loadReports()">Reports</button>
+    </div>
+
+    <div class="p-8 min-h-[500px]">
+      
+      <!-- ADD VEHICLE TAB -->
+      <div *ngIf="activeTab === 'add-vehicle'" class="animate-fade-in max-w-4xl mx-auto">
+        <h3 class="text-2xl font-bold mb-6 dark:text-white">Add New Vehicle</h3>
+        <form (submit)="addCar($event)" class="bg-slate-50 dark:bg-slate-900/50 p-8 rounded-3xl border border-slate-100 dark:border-slate-700">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+            <div><label class="block text-sm font-bold text-slate-500 mb-2">Brand</label><input id="carBrand" required class="w-full p-4 rounded-xl border dark:bg-slate-800 dark:border-slate-700 dark:text-white focus:ring-2 focus:ring-blue-500 outline-none"></div>
+            <div><label class="block text-sm font-bold text-slate-500 mb-2">Model</label><input id="carModel" required class="w-full p-4 rounded-xl border dark:bg-slate-800 dark:border-slate-700 dark:text-white focus:ring-2 focus:ring-blue-500 outline-none"></div>
+            <div><label class="block text-sm font-bold text-slate-500 mb-2">Seats</label><input id="carSeats" type="number" required class="w-full p-4 rounded-xl border dark:bg-slate-800 dark:border-slate-700 dark:text-white focus:ring-2 focus:ring-blue-500 outline-none"></div>
+            
+            <div>
+              <label class="block text-sm font-bold text-slate-500 mb-2">Transmission</label>
+              <div class="relative">
+                <select id="carTrans" class="w-full p-4 rounded-xl border dark:bg-slate-800 dark:border-slate-700 dark:text-white appearance-none focus:ring-2 focus:ring-blue-500 outline-none bg-white dark:bg-slate-800">
+                  <option value="Auto">Automatic</option>
+                  <option value="Manual">Manual</option>
+                </select>
+                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-slate-500">
+                  <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+                </div>
+              </div>
+            </div>
+            
+            <div>
+              <label class="block text-sm font-bold text-slate-500 mb-2">Fuel Type</label>
+              <div class="relative">
+                <select id="carFuel" class="w-full p-4 rounded-xl border dark:bg-slate-800 dark:border-slate-700 dark:text-white appearance-none focus:ring-2 focus:ring-blue-500 outline-none bg-white dark:bg-slate-800">
+                  <option *ngFor="let f of fuelTypes" [value]="f">{{f}}</option>
+                </select>
+                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-slate-500">
+                  <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+                </div>
+              </div>
+            </div>
+            
+            <div><label class="block text-sm font-bold text-slate-500 mb-2">Price per Day (Rs.)</label><input id="carPrice" type="number" required class="w-full p-4 rounded-xl border dark:bg-slate-800 dark:border-slate-700 dark:text-white focus:ring-2 focus:ring-blue-500 outline-none"></div>
+            <div><label class="block text-sm font-bold text-slate-500 mb-2">Initial Quantity</label><input id="carQty" type="number" value="1" required class="w-full p-4 rounded-xl border dark:bg-slate-800 dark:border-slate-700 dark:text-white focus:ring-2 focus:ring-blue-500 outline-none"></div>
+          </div>
+          <div class="mb-8"><label class="block text-sm font-bold text-slate-500 mb-2">Image URL</label><input id="carImage" required class="w-full p-4 rounded-xl border dark:bg-slate-800 dark:border-slate-700 dark:text-white focus:ring-2 focus:ring-blue-500 outline-none"></div>
+          
+          <button type="submit" class="w-full bg-blue-600 text-white font-bold py-4 rounded-xl hover:bg-blue-700 shadow-lg shadow-blue-500/30 transition">Add to Fleet</button>
+        </form>
+      </div>
+
+      <!-- MANAGE FLEET TAB -->
+      <div *ngIf="activeTab === 'fleet'" class="animate-fade-in">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
+          <h3 class="text-2xl font-bold dark:text-white">Manage Fleet</h3>
+          <div class="flex items-center gap-3 ml-auto">
+            <div class="relative">
+              <select (change)="filterFleetTrans($any($event.target).value)" class="pl-4 pr-10 py-2.5 rounded-xl border dark:bg-slate-800 dark:border-slate-700 dark:text-white appearance-none text-sm font-bold bg-white dark:bg-slate-900 shadow-sm">
+                <option value="">All Transmissions</option>
+                <option value="Auto">Auto</option>
+                <option value="Manual">Manual</option>
+              </select>
+              <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-slate-500"><svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path d="M19 9l-7 7-7-7" stroke-width="2.5"/></svg></div>
+            </div>
+            <div class="flex gap-1 bg-slate-100 dark:bg-slate-900 p-1 rounded-xl">
+              <button (click)="loadCars('Available')" [class.bg-white]="currentFleetStatus === 'Available'" [class.dark:bg-slate-700]="currentFleetStatus === 'Available'" [class.shadow-sm]="currentFleetStatus === 'Available'" class="px-6 py-2 rounded-lg text-sm font-bold text-slate-700 dark:text-slate-300 transition">Active</button>
+              <button (click)="loadCars('NOT_AVAILABLE')" [class.bg-white]="currentFleetStatus === 'NOT_AVAILABLE'" [class.dark:bg-slate-700]="currentFleetStatus === 'NOT_AVAILABLE'" [class.shadow-sm]="currentFleetStatus === 'NOT_AVAILABLE'" class="px-6 py-2 rounded-lg text-sm font-bold text-slate-700 dark:text-slate-300 transition">Disabled</button>
+            </div>
+          </div>
+        </div>
+        <div class="overflow-x-auto rounded-2xl border border-slate-100 dark:border-slate-700">
+          <table class="w-full text-left bg-white dark:bg-slate-800">
+            <thead class="bg-slate-50 dark:bg-slate-900/50 border-b border-slate-100 dark:border-slate-700 text-sm text-slate-500 uppercase tracking-wider">
+              <tr><th class="p-4 font-bold">Vehicle</th><th class="p-4 font-bold">Details</th><th class="p-4 font-bold">Price/Day</th><th class="p-4 font-bold">Status</th><th class="p-4 font-bold text-right">Actions</th></tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-700">
+              <tr *ngFor="let car of filteredCars" class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition">
+                <td class="p-4">
+                  <div class="flex items-center gap-4">
+                    <img [src]="car.imageUrl" class="w-16 h-12 rounded-lg object-cover bg-slate-200" onerror="this.src='https://via.placeholder.com/150'">
+                    <span class="font-bold dark:text-white">{{car.brand}} {{car.model}}</span>
+                  </div>
+                </td>
+                <td class="p-4">
+                  <div class="flex flex-col gap-1">
+                    <span class="px-2 py-0.5 bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 rounded text-xs w-max font-bold">{{car.transmission}}</span>
+                    <span class="text-xs text-slate-500">Qty: {{car.quantity}} | Seats: {{car.seatingCapacity}}</span>
+                  </div>
+                </td>
+                <td class="p-4 font-medium dark:text-white">Rs. {{car.pricePerDay}}</td>
+                <td class="p-4">
+                  <span class="px-3 py-1 rounded-full text-xs font-bold" [ngClass]="car.status === 'Available' ? 'bg-green-100 text-green-700 dark:bg-green-500/20 dark:text-green-400' : 'bg-red-100 text-red-700 dark:bg-red-500/20 dark:text-red-400'">
+                    {{car.status === 'Available' ? 'Active' : 'Disabled'}}
+                  </span>
+                </td>
+                <td class="p-4 text-right">
+                  <button *ngIf="car.status === 'Available'" (click)="disableCar(car.carId)" class="px-4 py-2 bg-red-100 hover:bg-red-200 text-red-700 rounded-xl text-sm font-bold transition">Disable</button>
+                  <button *ngIf="car.status !== 'Available'" (click)="enableCar(car)" class="px-4 py-2 bg-green-100 hover:bg-green-200 text-green-700 rounded-xl text-sm font-bold transition">Enable</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- BOOKINGS TAB -->
+      <div *ngIf="activeTab === 'bookings'" class="animate-fade-in">
+        <div class="flex justify-between items-center mb-6">
+          <h3 class="text-2xl font-bold dark:text-white">Recent Bookings</h3>
+          <div class="flex items-center gap-3 ml-auto">
+            <div class="relative">
+              <select (change)="filterAdminBookings($any($event.target).value)" class="pl-4 pr-10 py-2.5 rounded-xl border dark:bg-slate-800 dark:border-slate-700 dark:text-white appearance-none text-sm font-bold bg-white dark:bg-slate-900 shadow-sm">
+                <option value="">All Statuses</option>
+                <option value="PENDING">Pending</option>
+                <option value="CONFIRMED">Confirmed</option>
+                <option value="COMPLETED">Completed</option>
+                <option value="CANCELLED">Cancelled</option>
+              </select>
+              <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-slate-500"><svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path d="M19 9l-7 7-7-7" stroke-width="2.5"/></svg></div>
+            </div>
+            <button (click)="loadBookings()" class="p-3 bg-blue-100 text-blue-700 rounded-xl hover:bg-blue-200 transition shadow-sm flex items-center justify-center">🔄 Refresh</button>
+          </div>
+        </div>
+        <div class="overflow-x-auto rounded-2xl border border-slate-100 dark:border-slate-700">
+          <table class="w-full text-left bg-white dark:bg-slate-800">
+            <thead class="bg-slate-50 dark:bg-slate-900/50 border-b border-slate-100 dark:border-slate-700 text-sm text-slate-500 uppercase tracking-wider">
+              <tr><th class="p-4 font-bold">Dates</th><th class="p-4 font-bold">Customer</th><th class="p-4 font-bold">Vehicle</th><th class="p-4 font-bold">Status</th><th class="p-4 font-bold text-right">Actions</th></tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-700">
+              <tr *ngFor="let b of filteredBookings" class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition">
+                <td class="p-4"><div class="font-medium text-sm dark:text-white">{{b.startDate}}</div><div class="text-xs text-slate-500">to {{b.endDate}}</div></td>
+                <td class="p-4"><div class="font-bold dark:text-white">{{b.customerName}}</div><div class="text-xs text-slate-500">{{b.customerContact || 'N/A'}}</div></td>
+                <td class="p-4"><div class="dark:text-white font-medium">{{b.carBrand}} {{b.carModel}}</div><div class="text-xs text-slate-500">Driver: {{b.withDriver ? b.driverName : 'Self-Drive'}}</div></td>
+                <td class="p-4">
+                  <span class="px-3 py-1 rounded-full text-xs font-bold" [ngClass]="{'bg-yellow-100 text-yellow-700 dark:bg-yellow-500/20 dark:text-yellow-400': b.bookingStatus==='PENDING', 'bg-blue-100 text-blue-700 dark:bg-blue-500/20 dark:text-blue-400': b.bookingStatus==='CONFIRMED', 'bg-green-100 text-green-700 dark:bg-green-500/20 dark:text-green-400': b.bookingStatus.includes('COMPLETED'), 'bg-slate-100 text-slate-700 dark:bg-slate-700 dark:text-slate-300': b.bookingStatus==='CANCELLED'}">
+                    {{b.bookingStatus}}
+                  </span>
+                </td>
+                <td class="p-4 text-right">
+                  <button *ngIf="b.bookingStatus==='PENDING'" (click)="cancelBooking(b.bookingId)" class="px-3 py-2 bg-red-100 text-red-700 hover:bg-red-200 rounded-xl text-xs font-bold transition">Cancel</button>
+                  <div *ngIf="b.bookingStatus==='CONFIRMED'" class="flex justify-end gap-2">
+                    <button (click)="completeBooking(b.bookingId, 'CASH')" class="px-3 py-2 bg-green-100 text-green-700 hover:bg-green-200 rounded-xl text-xs font-bold transition">Complete (Cash)</button>
+                    <button (click)="completeBooking(b.bookingId, 'CARD')" class="px-3 py-2 bg-blue-100 text-blue-700 hover:bg-blue-200 rounded-xl text-xs font-bold transition">Complete (Card)</button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- USERS TAB -->
+      <div *ngIf="activeTab === 'users'" class="animate-fade-in">
+        <div class="flex justify-between items-center mb-6">
+          <h3 class="text-2xl font-bold dark:text-white">Manage Users</h3>
+          <div class="flex gap-2 bg-slate-100 dark:bg-slate-900 p-1 rounded-xl">
+            <button (click)="loadUsers('CUSTOMER')" [class.bg-white]="currentRole === 'CUSTOMER'" [class.dark:bg-slate-700]="currentRole === 'CUSTOMER'" class="px-6 py-2 rounded-lg text-sm font-bold text-slate-700 dark:text-slate-300 transition">Customers</button>
+            <button (click)="loadUsers('DRIVER')" [class.bg-white]="currentRole === 'DRIVER'" [class.dark:bg-slate-700]="currentRole === 'DRIVER'" class="px-6 py-2 rounded-lg text-sm font-bold text-slate-700 dark:text-slate-300 transition">Drivers</button>
+            <button (click)="loadUsers('ADMIN')" [class.bg-white]="currentRole === 'ADMIN'" [class.dark:bg-slate-700]="currentRole === 'ADMIN'" class="px-6 py-2 rounded-lg text-sm font-bold text-slate-700 dark:text-slate-300 transition">Admins</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-100 dark:border-slate-700 overflow-hidden">
+            <div class="bg-green-50 dark:bg-green-500/10 p-4 border-b border-slate-100 dark:border-slate-700"><h4 class="font-bold text-green-700 dark:text-green-400">Active</h4></div>
+            <div class="p-4 space-y-3 max-h-[400px] overflow-y-auto">
+              <div *ngFor="let u of activeUsers" class="p-4 border dark:border-slate-700 rounded-xl flex justify-between items-center bg-slate-50 dark:bg-slate-900/50">
+                <div><div class="font-bold dark:text-white">{{u.name}}</div><div class="text-xs text-slate-500">{{u.email}}</div></div>
+                <button (click)="banUser(u.userId)" class="px-3 py-1 bg-red-100 hover:bg-red-200 text-red-700 rounded text-xs font-bold">Ban</button>
+              </div>
+            </div>
+          </div>
+          <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-100 dark:border-slate-700 overflow-hidden">
+            <div class="bg-red-50 dark:bg-red-500/10 p-4 border-b border-slate-100 dark:border-slate-700"><h4 class="font-bold text-red-700 dark:text-red-400">Banned</h4></div>
+            <div class="p-4 space-y-3 max-h-[400px] overflow-y-auto">
+              <div *ngFor="let u of bannedUsers" class="p-4 border dark:border-slate-700 rounded-xl flex justify-between items-center bg-slate-50 dark:bg-slate-900/50 opacity-75">
+                <div><div class="font-bold dark:text-white">{{u.name}}</div><div class="text-xs text-slate-500">{{u.email}}</div></div>
+                <button (click)="unbanUser(u.userId)" class="px-3 py-1 bg-green-100 hover:bg-green-200 text-green-700 rounded text-xs font-bold">Unban</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- REPORTS TAB -->
+      <div *ngIf="activeTab === 'reports'" class="animate-fade-in">
+        <h3 class="text-2xl font-bold mb-6 dark:text-white">System Analytics</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="bg-slate-50 dark:bg-slate-900/50 p-8 rounded-[2rem] border border-slate-100 dark:border-slate-700 text-center">
+            <div class="w-16 h-16 mx-auto bg-green-100 text-green-600 rounded-full flex items-center justify-center text-2xl mb-4">💰</div>
+            <p class="text-slate-500 font-bold mb-2 uppercase text-xs tracking-wider">Monthly Revenue</p>
+            <h3 class="text-3xl font-black text-slate-900 dark:text-white">Rs. {{reports?.monthlyRevenue || 0}}</h3>
+          </div>
+          <div class="bg-slate-50 dark:bg-slate-900/50 p-8 rounded-[2rem] border border-slate-100 dark:border-slate-700 text-center">
+            <div class="w-16 h-16 mx-auto bg-blue-100 text-blue-600 rounded-full flex items-center justify-center text-2xl mb-4">🚗</div>
+            <p class="text-slate-500 font-bold mb-2 uppercase text-xs tracking-wider">Most Booked</p>
+            <h3 class="text-2xl font-black text-slate-900 dark:text-white">{{reports?.mostBookedCar || 'N/A'}}</h3>
+          </div>
+          <div class="bg-slate-50 dark:bg-slate-900/50 p-8 rounded-[2rem] border border-slate-100 dark:border-slate-700 text-center">
+            <div class="w-16 h-16 mx-auto bg-yellow-100 text-yellow-600 rounded-full flex items-center justify-center text-2xl mb-4">⭐</div>
+            <p class="text-slate-500 font-bold mb-2 uppercase text-xs tracking-wider">Top Driver</p>
+            <h3 class="text-2xl font-black text-slate-900 dark:text-white">{{reports?.topRatedDriver || 'N/A'}}</h3>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

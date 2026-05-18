@@ -1,0 +1,98 @@
+<div class="p-8 max-w-7xl mx-auto min-h-screen">
+  <!-- Floating Filter Button (Top Left) -->
+  <button (click)="drawer.open()" class="fixed top-24 left-6 z-40 px-6 py-4 bg-white dark:hover:bg-white dark:bg-slate-800 rounded-full shadow-xl border border-slate-100 dark:border-slate-700 hover:bg-blue-600 hover:text-white transition-all duration-300 group flex items-center gap-3 active:scale-95">
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 text-blue-600 dark:group-hover:text-black group-hover:text-white transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"/></svg>
+    <span class="text-base font-black uppercase tracking-widest text-slate-700 group-hover:text-white dark:group-hover:text-black dark:text-slate-300 transition-colors">Filters</span>
+  </button>
+
+  <div class="flex justify-end items-center mb-10 w-full">
+    <div class="text-right">
+        <h2 class="text-4xl font-black text-slate-900 dark:text-white tracking-tighter">Explore Fleet</h2>
+        <p class="text-slate-500 font-medium text-sm">{{filteredCars.length}} premium vehicles available</p>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+    <div *ngFor="let car of filteredCars" (click)="openDetail(car)" class="bg-white dark:bg-slate-800 p-4 rounded-[2.5rem] shadow-sm border border-slate-100 dark:border-slate-700 hover:shadow-2xl hover:-translate-y-2 transition-all duration-500 flex flex-col group cursor-pointer">
+      <div class="h-44 rounded-3xl mb-4 bg-slate-100 dark:bg-slate-900 overflow-hidden relative shadow-inner">
+        <span *ngIf="car.quantity > 0" class="absolute top-3 left-3 bg-green-500/90 backdrop-blur-md text-white text-[10px] font-black px-3 py-1.5 rounded-full shadow-lg z-10">Qty: {{car.quantity}}</span>
+        <span *ngIf="car.quantity <= 0" class="absolute top-3 left-3 bg-red-500/90 backdrop-blur-md text-white text-[10px] font-black px-3 py-1.5 rounded-full shadow-lg z-10">Out of Stock</span>
+        <img [src]="car.imageUrl" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" onerror="this.src='https://via.placeholder.com/400x200'">
+      </div>
+      
+      <div class="px-2">
+        <div class="flex justify-between items-start mb-2">
+            <div>
+                <h3 class="text-xl font-black dark:text-white">{{ car.brand }}</h3>
+                <div class="text-slate-500 font-bold text-xs uppercase tracking-widest">{{ car.model }}</div>
+            </div>
+            <!-- Seats Icon & Amount -->
+            <div class="flex items-center gap-1.5 bg-slate-50 dark:bg-slate-900/50 px-3 py-1.5 rounded-xl border border-slate-100 dark:border-slate-700 shadow-sm">
+                <span class="text-xs">💺</span>
+                <span class="text-xs font-black dark:text-white">{{car.seatingCapacity}}</span>
+            </div>
+        </div>
+        
+        <div class="flex flex-wrap gap-2 mb-6 mt-4">
+            <span class="px-2.5 py-1 bg-slate-50 dark:bg-slate-900/50 rounded-lg text-[9px] font-black text-slate-500 dark:text-slate-400 border border-slate-100 dark:border-slate-700 uppercase">⚙️ {{car.transmission}}</span>
+            <span class="px-2.5 py-1 bg-slate-50 dark:bg-slate-900/50 rounded-lg text-[9px] font-black text-slate-500 dark:text-slate-400 border border-slate-100 dark:border-slate-700 uppercase">⛽ {{car.fuelType}}</span>
+        </div>
+
+        <div class="flex justify-between items-center pt-4 border-t border-slate-50 dark:border-slate-700/50">
+          <div><span class="text-[10px] text-slate-400 font-bold uppercase block tracking-tighter">Per Day</span><span class="text-blue-600 dark:text-blue-400 font-black text-lg">Rs. {{ car.pricePerDay }}</span></div>
+          <button (click)="$event.stopPropagation(); selectCar(car)" [disabled]="car.quantity <= 0" class="px-6 py-2.5 bg-slate-900 dark:bg-blue-600 text-white rounded-2xl font-black text-xs hover:bg-blue-600 transition-colors shadow-lg shadow-blue-500/10 disabled:opacity-30">Book</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Detail Popup Panel -->
+  <div *ngIf="selectedDetail" class="fixed inset-0 z-[110] flex items-center justify-center p-4 sm:p-6 lg:p-8 animate-fade-in">
+    <div class="absolute inset-0 bg-slate-900/60 backdrop-blur-md" (click)="selectedDetail = null"></div>
+    <div class="relative w-full max-w-4xl bg-white dark:bg-slate-800 rounded-[3rem] shadow-2xl overflow-hidden flex flex-col md:flex-row border border-slate-100 dark:border-slate-700">
+      <button (click)="selectedDetail = null" class="absolute top-6 right-6 p-2 bg-slate-100 dark:bg-slate-900 rounded-full text-slate-500 hover:bg-red-500 hover:text-white transition-all z-20">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+      </button>
+
+      <div class="w-full md:w-1/2 h-64 md:h-auto bg-slate-100 dark:bg-slate-900">
+        <img [src]="selectedDetail.imageUrl" class="w-full h-full object-cover" onerror="this.src='https://via.placeholder.com/600x400'">
+      </div>
+
+      <div class="w-full md:w-1/2 p-10 flex flex-col">
+        <div class="mb-8">
+            <div class="flex items-center gap-3 mb-2"><span class="px-3 py-1 bg-blue-100 dark:bg-blue-500/20 text-blue-600 dark:text-blue-400 rounded-full text-[10px] font-black uppercase tracking-widest">{{selectedDetail.status}}</span><span class="px-3 py-1 bg-slate-100 dark:bg-slate-700 rounded-full text-[10px] font-black uppercase tracking-widest">Ref: {{selectedDetail.carId}}</span></div>
+            <h2 class="text-4xl font-black text-slate-900 dark:text-white mb-1 tracking-tighter">{{selectedDetail.brand}}</h2>
+            <p class="text-xl text-slate-500 font-bold">{{selectedDetail.model}} Edition</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4 mb-10 flex-1">
+            <div class="p-4 rounded-3xl bg-slate-50 dark:bg-slate-900/50 border border-slate-100 dark:border-slate-700">
+                <div class="text-[10px] text-slate-400 font-black uppercase tracking-widest mb-1">Transmission</div>
+                <div class="flex items-center gap-2 font-bold dark:text-white"><span class="text-lg">⚙️</span> {{selectedDetail.transmission}}</div>
+            </div>
+            <div class="p-4 rounded-3xl bg-slate-50 dark:bg-slate-900/50 border border-slate-100 dark:border-slate-700">
+                <div class="text-[10px] text-slate-400 font-black uppercase tracking-widest mb-1">Fuel Source</div>
+                <div class="flex items-center gap-2 font-bold dark:text-white"><span class="text-lg">⛽</span> {{selectedDetail.fuelType}}</div>
+            </div>
+            <div class="p-4 rounded-3xl bg-slate-50 dark:bg-slate-900/50 border border-slate-100 dark:border-slate-700">
+                <div class="text-[10px] text-slate-400 font-black uppercase tracking-widest mb-1">Capacity</div>
+                <div class="flex items-center gap-2 font-bold dark:text-white"><span class="text-lg">💺</span> {{selectedDetail.seatingCapacity}} Passengers</div>
+            </div>
+            <div class="p-4 rounded-3xl bg-slate-50 dark:bg-slate-900/50 border border-slate-100 dark:border-slate-700">
+                <div class="text-[10px] text-slate-400 font-black uppercase tracking-widest mb-1">Available Units</div>
+                <div class="flex items-center gap-2 font-bold dark:text-white"><span class="text-lg">📦</span> {{selectedDetail.quantity}} in Stock</div>
+            </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-6 pt-8 border-t border-slate-100 dark:border-slate-700 mt-auto">
+            <div><span class="text-xs text-slate-400 font-bold block uppercase">Total Rental Cost</span><span class="text-3xl font-black text-blue-600">Rs. {{selectedDetail.pricePerDay}}<span class="text-sm text-slate-400 font-normal">/day</span></span></div>
+            <button (click)="selectCar(selectedDetail)" class="flex-1 py-4 bg-blue-600 hover:bg-blue-700 text-white rounded-2xl font-black shadow-xl shadow-blue-500/30 transition-transform active:scale-95">Book Now</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <app-filter-drawer #drawer (filterChanged)="applyFilters($event)"></app-filter-drawer>
+  
+  
+</div>

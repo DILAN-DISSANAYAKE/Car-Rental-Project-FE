@@ -1,0 +1,35 @@
+<div class="p-8 max-w-7xl mx-auto" data-aos="fade-in">
+  <h2 class="text-3xl font-black mb-8 text-slate-900 dark:text-white">User Management</h2>
+  
+  <div class="bg-white dark:bg-slate-800 rounded-3xl shadow-sm border border-slate-100 dark:border-slate-700 overflow-hidden">
+    <!-- Styled as real tabs -->
+    <div class="bg-slate-50 dark:bg-slate-900/50 pt-4 px-4 border-b border-slate-100 dark:border-slate-700 flex gap-2">
+      <button class="px-8 py-3 rounded-t-2xl font-bold transition-all text-sm" [ngClass]="currentRole === 'CUSTOMER' ? 'bg-blue-600 text-white shadow-md' : 'text-slate-500 hover:bg-slate-200 dark:hover:bg-slate-700'" (click)="loadUsers('CUSTOMER')">Customers</button>
+      <button class="px-8 py-3 rounded-t-2xl font-bold transition-all text-sm" [ngClass]="currentRole === 'DRIVER' ? 'bg-blue-600 text-white shadow-md' : 'text-slate-500 hover:bg-slate-200 dark:hover:bg-slate-700'" (click)="loadUsers('DRIVER')">Drivers</button>
+      <button class="px-8 py-3 rounded-t-2xl font-bold transition-all text-sm" [ngClass]="currentRole === 'ADMIN' ? 'bg-blue-600 text-white shadow-md' : 'text-slate-500 hover:bg-slate-200 dark:hover:bg-slate-700'" (click)="loadUsers('ADMIN')">Admins</button>
+    </div>
+
+    <div class="p-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <div>
+          <h4 class="font-bold text-green-600 mb-4">Active Accounts</h4>
+          <div class="space-y-3">
+            <div *ngFor="let u of activeUsers" class="p-4 border dark:border-slate-700 rounded-xl flex justify-between items-center bg-slate-50 dark:bg-slate-900/50">
+              <div><div class="font-bold dark:text-white">{{u.name}}</div><div class="text-xs text-slate-500">{{u.email}}</div></div>
+              <button (click)="banUser(u.userId)" class="px-4 py-2 bg-red-100 text-red-700 rounded-xl text-xs font-bold transition hover:bg-red-200">Suspend</button>
+            </div>
+          </div>
+        </div>
+        <div>
+          <h4 class="font-bold text-red-600 mb-4">Suspended Accounts</h4>
+          <div class="space-y-3">
+            <div *ngFor="let u of bannedUsers" class="p-4 border dark:border-slate-700 rounded-xl flex justify-between items-center bg-slate-50 dark:bg-slate-900/50 opacity-75">
+              <div><div class="font-bold dark:text-white">{{u.name}}</div><div class="text-xs text-slate-500">{{u.email}}</div></div>
+              <button (click)="unbanUser(u.userId)" class="px-4 py-2 bg-green-100 text-green-700 rounded-xl text-xs font-bold transition hover:bg-green-200">Restore</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
